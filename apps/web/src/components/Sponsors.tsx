@@ -12,9 +12,10 @@ import { Beste, Mintlify, OpenPanel } from "@/src/lib/logos";
 // The wordmarks run on `currentColor` at #111, and the whole link rests at 70%
 // opacity rather than at a gray, so the type and Mintlify's greens come up
 // together on hover instead of one warming while the other sits still.
+// Array order is left-to-right order in the row.
 const SPONSORS: { name: string; href: string; Logo: (props: SVGProps<SVGSVGElement>) => React.JSX.Element }[] = [
-  { name: "Mintlify", href: "https://mintlify.com?utm_source=moumenlab", Logo: Mintlify },
   { name: "OpenPanel", href: "https://openpanel.dev?utm_source=moumenlab", Logo: OpenPanel },
+  { name: "Mintlify", href: "https://mintlify.com?utm_source=moumenlab", Logo: Mintlify },
   { name: "Beste", href: "https://beste.co?utm_source=moumenlab", Logo: Beste },
 ];
 
@@ -58,11 +59,11 @@ export function Sponsors() {
               className="group relative inline-flex h-10 items-center overflow-hidden rounded-full px-3.5 text-[#111] opacity-70 select-none transition-[opacity,scale] duration-200 ease-smooth-out hover:opacity-100 active:scale-[0.96]"
             >
               {/* Locked to height, never to width: each viewBox is framed so this
-                  one height lands all three logotypes at the same optical size,
-                  and `w-auto` lets each keep its own aspect - 4.3:1, 5.6:1, 2.7:1.
-                  What gets matched is the type, not the ink: see logos.tsx, where
-                  Beste's frame is padded well past the other two because its mark
-                  outruns its name. A new sponsor is worth an eye before it ships. */}
+                  one height sits the three lockups together, and `w-auto` lets
+                  each keep its own aspect - 5.6:1, 4.3:1, 3.2:1 across the row.
+                  The frames are set by eye, not by a ratio; logos.tsx says why,
+                  and why Beste's in particular is a compromise. A new sponsor is
+                  worth an eye before it ships. */}
               <Logo className="h-[1.125rem] w-auto shrink-0" />
 
               {/* The pass. Parked off the left until hover, and gone entirely
