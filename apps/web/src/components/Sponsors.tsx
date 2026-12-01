@@ -1,5 +1,5 @@
 import type { SVGProps } from "react";
-import { Mintlify, OpenPanel } from "@/src/lib/logos";
+import { Beste, Mintlify, OpenPanel } from "@/src/lib/logos";
 
 // Who keeps the lab running. One entry per sponsor: the row is a wrapping,
 // centered flex list, so the third and fourth cost nothing but a line here.
@@ -15,6 +15,7 @@ import { Mintlify, OpenPanel } from "@/src/lib/logos";
 const SPONSORS: { name: string; href: string; Logo: (props: SVGProps<SVGSVGElement>) => React.JSX.Element }[] = [
   { name: "Mintlify", href: "https://mintlify.com?utm_source=moumenlab", Logo: Mintlify },
   { name: "OpenPanel", href: "https://openpanel.dev?utm_source=moumenlab", Logo: OpenPanel },
+  { name: "Beste", href: "https://beste.co?utm_source=moumenlab", Logo: Beste },
 ];
 
 /* The sponsor row. No chip, no ring, no border: at rest each lockup is simply
@@ -56,12 +57,12 @@ export function Sponsors() {
               // and overflow are invisible at rest; they exist to clip the pass.
               className="group relative inline-flex h-10 items-center overflow-hidden rounded-full px-3.5 text-[#111] opacity-70 select-none transition-[opacity,scale] duration-200 ease-smooth-out hover:opacity-100 active:scale-[0.96]"
             >
-              {/* Locked to height, never to width: both viewBoxes are framed to
-                  the same 95.8% ink ratio, so one height gives both lockups the
-                  same ink height, and `w-auto` lets each keep its own aspect -
-                  4.5:1 here, 5.8:1 there. Ink height is a proxy, not a guarantee
-                  of matching type size (one logotype is lowercase, the other
-                  isn't), so a new sponsor is worth an eye before it ships. */}
+              {/* Locked to height, never to width: each viewBox is framed so this
+                  one height lands all three logotypes at the same optical size,
+                  and `w-auto` lets each keep its own aspect - 4.3:1, 5.6:1, 2.7:1.
+                  What gets matched is the type, not the ink: see logos.tsx, where
+                  Beste's frame is padded well past the other two because its mark
+                  outruns its name. A new sponsor is worth an eye before it ships. */}
               <Logo className="h-[1.125rem] w-auto shrink-0" />
 
               {/* The pass. Parked off the left until hover, and gone entirely
