@@ -11,14 +11,17 @@ import type { SVGProps } from "react";
 // afterthought.
 //
 // Each is framed so a single `h-*` on the row sizes them together. Mintlify and
-// OpenPanel fill 95.8% of their viewBox; Beste does not, and that is the point:
-// equal ink height is only a proxy for equal type size, and it breaks as soon as
-// a lockup's tallest element is not its logotype. Beste's asterisk is taller than
-// its cap-height "Beste", so filling the box the same way would have set its name
-// larger than the other two. The rule, then, is to frame a new lockup so its
-// LOGOTYPE matches the row, pad the viewBox to whatever height that takes, and
-// look at the row before shipping. Every lockup ships `aria-hidden` because the
-// link that wraps it carries the sponsor's name.
+// OpenPanel fill 95.8% of their viewBox; Beste does not, because ink height is
+// only a proxy for size and it breaks once a lockup's tallest element is not its
+// logotype - Beste's asterisk is taller than its cap-height name.
+//
+// There is no formula to copy here, and matching the logotypes was tried and was
+// wrong: see the note on Beste. A lockup's presence in the row comes from its
+// mark and its total width as much as from its type, and a short name loses on
+// all three at once. So frame a new one by eye against the other lockups, pad
+// the viewBox to whatever height that takes, and check the mark against its
+// neighbors' marks before shipping. Every lockup ships `aria-hidden` because
+// the link that wraps it carries the sponsor's name.
 
 // Mintlify, at its published 104×24 frame: the artwork already sits ~2% inside
 // it, so nothing needed cropping.
@@ -85,15 +88,21 @@ const OpenPanel = ({ className = "h-4 w-auto", ...props }: SVGProps<SVGSVGElemen
   </svg>
 );
 
-// Beste publishes this lockup on an 81.57×24 frame. Framed differently from
-// the two above: the asterisk runs the full height of the artwork while the
-// logotype is cap-height only, so matching ink to ink would have set "Beste"
-// noticeably larger than "OpenPanel" beside it. The viewBox is padded out to a
-// height of 30 instead - ink fills 68.6% of it, not 95.8% - which drops the
-// logotype into the same optical size as its neighbors. Sides keep the 0.38px
-// of air the other two have at this row's size. The paths are untouched.
+// Beste publishes this lockup on an 81.57×24 frame. Framed differently from the
+// two above: the asterisk runs the full height of the artwork while the logotype
+// is cap-height only, so filling the box to 95.8% would have set "Beste" larger
+// than "OpenPanel" beside it. The viewBox is padded to a height of 25 instead -
+// 82.3% ink - which is a compromise, and deliberately not the frame that makes
+// the three logotypes measure the same. That frame (a height of 30) was the
+// first attempt and it read as a runt in the row: "Beste" is a five-letter word
+// against eight and nine letters, so the lockup is half the width of OpenPanel's
+// whatever the type does, and sizing by x-height alone shrank the asterisk to
+// 12.3px against OpenPanel's 17.0px mark. At 25 the asterisk lands at 14.8px,
+// between Mintlify's 13.8px and OpenPanel's 17.0px, and the row evens out. The
+// lesson is in the header comment. Sides keep the 0.38px of air the other two
+// have at this row's size. The paths are untouched.
 const Beste = ({ className = "h-4 w-auto", ...props }: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="1.81 -3.00 80.09 30.00" fill="none" className={className} aria-hidden {...props}>
+  <svg viewBox="1.91 -0.50 79.88 25.00" fill="none" className={className} aria-hidden {...props}>
     <path
       transform="scale(0.92308)"
       d="M22.4305 15.2342C22.8754 15.4857 23.1632 15.8605 23.2938 16.3586C23.4244 16.8567 23.3639 17.3283 23.1124 17.7732L22.1839 19.3692C21.9324 19.8142 21.5575 20.1019 21.0594 20.2325C20.5613 20.3631 20.0897 20.3026 19.6448 20.0511L15.7854 17.8313V22.2855C15.7854 22.7885 15.6016 23.2237 15.2341 23.5913C14.8665 23.9589 14.4312 24.1426 13.9283 24.1426H12.0711C11.5682 24.1426 11.1329 23.9589 10.7653 23.5913C10.3978 23.2237 10.214 22.7885 10.214 22.2855V17.8313L6.35461 20.0511C5.90967 20.3026 5.43813 20.3631 4.93999 20.2325C4.44185 20.1019 4.06704 19.8142 3.81555 19.3692L2.88698 17.7732C2.63549 17.3283 2.57503 16.8567 2.70561 16.3586C2.8362 15.8605 3.12396 15.4857 3.5689 15.2342L7.42827 12.9998L3.5689 10.7654C3.12396 10.5139 2.8362 10.1391 2.70561 9.64097C2.57503 9.14283 2.63549 8.67129 2.88698 8.22635L3.81555 6.63037C4.06704 6.18543 4.44185 5.89767 4.93999 5.76709C5.43813 5.63651 5.90967 5.69696 6.35461 5.94845L10.214 8.16832V3.71408C10.214 3.2111 10.3978 2.77583 10.7653 2.40827C11.1329 2.04071 11.5682 1.85693 12.0711 1.85693H13.9283C14.4312 1.85693 14.8665 2.04071 15.2341 2.40827C15.6016 2.77583 15.7854 3.2111 15.7854 3.71408V8.16832L19.6448 5.94845C20.0897 5.69696 20.5613 5.63651 21.0594 5.76709C21.5575 5.89767 21.9324 6.18543 22.1839 6.63037L23.1124 8.22635C23.3639 8.67129 23.4244 9.14283 23.2938 9.64097C23.1632 10.1391 22.8754 10.5139 22.4305 10.7654L18.5711 12.9998L22.4305 15.2342Z"
